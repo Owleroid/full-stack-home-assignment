@@ -15,7 +15,14 @@ export interface ErrorResponse {
   status?: number;
 }
 
-// Express error handler with status
 export interface AppError extends Error {
   status?: number;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }

@@ -55,37 +55,41 @@ This is an improved TypeScript version of the original JavaScript backend with s
 - Cached responses for frequently accessed data
 - Configurable cache durations
 
-## Data Storage Recommendation
+### 8. Large Dataset Support
 
-Currently, the application uses a JSON file (`items.json`) as data storage with a basic in-memory caching mechanism. While this works for development, it has several limitations:
+- **2000+ items** generated automatically on startup
+- **1000 items per page** for better performance testing
+- Automatic item generation script
+- Diverse categories: Electronics, Furniture, Office Supplies, Appliances, Books, Clothing, Sports, Home & Garden, Tools, Automotive
 
-### Current Limitations
+## Data Generation
 
-- No atomic operations for concurrent writes
-- Memory inefficient for large datasets
-- Cache invalidation across multiple instances
-- No persistence of cache between server restarts
+The backend automatically generates 2000 diverse items on startup if they don't exist. Items include:
 
-### Redis Integration Recommendation
+- **Electronics**: Laptops, smartphones, monitors, etc. ($20 - $3000)
+- **Furniture**: Chairs, desks, tables, etc. ($50 - $2000)
+- **Office Supplies**: Pens, paper, folders, etc. ($5 - $200)
+- **Appliances**: Refrigerators, microwaves, etc. ($30 - $1500)
+- **Books**: Various genres ($10 - $150)
+- **Clothing**: Shirts, pants, shoes, etc. ($15 - $500)
+- **Sports**: Equipment and gear ($20 - $800)
+- **Home & Garden**: Plants, tools, decorations ($10 - $1000)
+- **Tools**: Hand tools, power tools ($15 - $500)
+- **Automotive**: Parts and accessories ($25 - $2000)
 
-To improve data handling, I recommend integrating Redis:
+## API Endpoints
 
-#### Benefits:
+### Items
 
-- Atomic operations for data consistency
-- Distributed caching across multiple instances
-- Persistent storage with durability
-- Better memory management
-- Built-in pub/sub for cache invalidation
-- Performance improvements for read operations
+- `GET /api/items` - Get paginated items (1000 per page)
+- `GET /api/items?page=1&limit=1000` - Custom pagination
+- `GET /api/items?q=search` - Search items by name
+- `GET /api/items/:id` - Get item by ID
+- `POST /api/items` - Create new item
 
-#### Implementation Considerations:
+### Stats
 
-- Use Redis as a caching layer
-- Store frequently accessed data
-- Implement cache invalidation strategies
-- Handle cache misses efficiently
-- Configure proper TTL (Time To Live) for cached items
+- `GET /api/stats` - Get statistics about items
 
 ## Getting Started
 
@@ -95,19 +99,36 @@ To improve data handling, I recommend integrating Redis:
    npm install
    ```
 
-2. Run in development mode:
+2. Generate items (optional, happens automatically on startup):
+
+   ```bash
+   npm run generate-items
+   ```
+
+3. Run in development mode:
 
    ```bash
    npm run dev
    ```
 
-3. Build for production:
+4. Build for production:
 
    ```bash
    npm run build
    ```
 
-4. Run tests:
+5. Run tests:
    ```bash
    npm test
    ```
+
+## Performance Testing
+
+With 2000 items and 1000 per page, you can now properly test:
+
+- Pagination performance
+- Search functionality
+- Virtualization benefits in the frontend
+- Memory usage with large datasets
+
+The system is designed to demonstrate the performance differences between regular rendering and virtualized lists in the frontend.

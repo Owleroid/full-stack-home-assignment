@@ -6,8 +6,12 @@ import dotenv from "dotenv";
 import itemsRouter from "./routes/items";
 import statsRouter from "./routes/stats";
 import { getCookie, notFound } from "./middleware/errorHandler";
+import { ensureItemsExist } from "./init";
 
 dotenv.config();
+
+// Ensure items exist before starting server
+ensureItemsExist();
 
 const app = express();
 const port = process.env.PORT || 3001;

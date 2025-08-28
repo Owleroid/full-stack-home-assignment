@@ -10,8 +10,9 @@ import {
 /**
  * Get a list of items with optional filtering and pagination
  * @param req.query.q - Optional search query to filter items by name
- * @param req.query.limit - Optional limit for number of items to return
- * @returns List of items matching the criteria
+ * @param req.query.page - Optional page number (default: 1)
+ * @param req.query.limit - Optional items per page (default: 10)
+ * @returns List of items matching the criteria with pagination info
  * @throws {AppError} 400 - If query parameters are invalid
  */
 export async function getItems(
@@ -29,10 +30,11 @@ export async function getItems(
       throw err;
     }
 
-    const { q, limit } = req.query;
+    const { q, page, limit } = req.query;
     const items = await itemService.findItems(
       q as string | undefined,
-      limit ? parseInt(limit as string) : undefined
+      page ? parseInt(page as string) : 1,
+      limit ? parseInt(limit as string) : 10
     );
     res.json(items);
   } catch (err) {

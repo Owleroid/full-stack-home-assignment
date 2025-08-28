@@ -3,13 +3,13 @@
   "version": "2.0.0",
   "main": "dist/index.js",
   "scripts": {
-    "start": "node dist/index.js",
-    "dev": "nodemon",
     "build": "tsc",
-    "watch": "tsc -w",
+    "start": "node dist/index.js",
+    "dev": "nodemon src/index.ts",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "generate-items": "node scripts/generateItems.js"
   },
   "jest": {
     "preset": "ts-jest",
